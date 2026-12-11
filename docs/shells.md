@@ -42,8 +42,7 @@ containers forced off directly.
 `flake.templates.default` points at `./templates/default` — "A devenv
 template with default settings". Start from it with
 `nix flake init -t github:shikanime-labs/minishells#default`. Note the
-shipped `templates/default/.envrc` still runs
-`use flake github:shikanime-studio/minishells --accept-flake-config
---no-pure-eval` when nix is present: the repo moved to the
-`shikanime-labs` org but the template's flake reference was not updated,
-so fresh templates resolve through the old `shikanime-studio` path.
+shipped `templates/default/.envrc` now runs
+`use flake github:shikanime-labs/minishells --accept-flake-config
+--no-pure-eval` when nix is present: the flake reference follows the
+repo to the `shikanime-labs` org.

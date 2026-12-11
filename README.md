@@ -49,20 +49,20 @@ If you want to consume these shells from another checkout (or without a local
 clone), you can init a tiny direnv setup:
 
 ```bash
-nix flake init -t github:shikanime-studio/minishells#default
+nix flake init -t github:shikanime-labs/minishells#default
 ```
 
 Then edit `.envrc` to target the shell you want:
 
 ```bash
-use flake github:shikanime-studio/minishells#cloud-pi-native \
+use flake github:shikanime-labs/minishells#cloud-pi-native \
   --accept-flake-config --no-pure-eval
 ```
 
 ## Adding A Shell
 
 Shells live under `devenv.shells` in
-\[flake.nix\](file:///Users/shikanimedeva/Source/Repos/github.com/shikanime-studio/minishells/flake.nix).
+[flake.nix](./flake.nix).
 Most shells import `base` for common packages and settings, then layer extra
 languages, packages, env vars, and hooks:
 
@@ -78,6 +78,6 @@ devenv.shells.my-shell = {
 };
 ```
 
-This flake also imports [devlib](https://github.com/shikanime-studio/devlib), so
+This flake also imports [devlib](https://github.com/shikanime-labs/devlib), so
 shells can reuse `devlib.devenvModules.<name>` profiles for consistent
 formatters, hooks, and generators.
