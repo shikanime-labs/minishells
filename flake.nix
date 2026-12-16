@@ -192,9 +192,7 @@
 
               languages.rust.enable = true;
 
-              packages = with pkgs; [
-                libiconv
-              ];
+              packages = with pkgs; [ libiconv ];
             };
 
             facebook.imports = [ base ];
@@ -266,9 +264,7 @@
 
               languages.nix.enable = true;
 
-              packages = with pkgs; [
-                nixpkgs-review
-              ];
+              packages = with pkgs; [ nixpkgs-review ];
             };
 
             zed = {
@@ -303,9 +299,7 @@
 
               languages.nix.enable = true;
 
-              packages = with pkgs; [
-                ghstack
-              ];
+              packages = with pkgs; [ ghstack ];
             };
           };
         };
