@@ -1,12 +1,17 @@
 {
+  description = "Portable development environments";
+
   inputs = {
     devenv = {
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+      };
       url = "github:cachix/devenv";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     devlib = {
-      url = "github:shikanime-labs/devlib";
       inputs = {
         devenv.follows = "devenv";
         flake-parts.follows = "flake-parts";
@@ -14,23 +19,24 @@
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/devlib";
     };
 
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
     };
 
     git-hooks = {
-      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
     };
   };
 
@@ -67,6 +73,11 @@
         treefmt-nix.flakeModule
       ];
 
+      flake.templates.default = {
+        path = ./templates/default;
+        description = "A devenv template with default settings.";
+      };
+
       perSystem =
         {
           lib,
@@ -86,7 +97,6 @@
               devlib.devenvModules.git
               devlib.devenvModules.nix
               devlib.devenvModules.shell
-              devlib.devenvModules.shikanime
             ];
 
             base = {
@@ -303,11 +313,6 @@
             };
           };
         };
-
-      flake.templates.default = {
-        path = ./templates/default;
-        description = "A devenv template with default settings.";
-      };
 
       systems = [
         "x86_64-linux"
