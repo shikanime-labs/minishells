@@ -3,13 +3,12 @@
 Every shell lives in `flake.nix` under `devenv.shells` as a `rec` set.
 Most shells import `base` and layer languages, packages, env vars, and
 services on top. The flake imports `devlib`, so `default` reuses the
-`git`, `nix`, `shell`, and `shikanime` profiles from
-`devlib.devenvModules`.
+`git`, `nix`, and `shell` profiles from `devlib.devenvModules`.
 
 ## Foundation
 
-- `default` — imports the four devlib devenvModules profiles
-  (`git`, `nix`, `shell`, `shikanime`). It is the direnv target.
+- `default` — imports the three devlib devenvModules profiles
+  (`git`, `nix`, `shell`). It is the direnv target.
 - `base` — common floor: `containers = mkForce { }` (containers forced
   off), plus the `gh` and `sapling` packages.
 
